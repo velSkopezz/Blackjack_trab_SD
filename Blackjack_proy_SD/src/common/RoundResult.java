@@ -49,7 +49,7 @@ public class RoundResult implements Serializable {
         return dealerHand;
     }
 
-    public List<Result> getEntries() {
+    public List<Result> getResults() {
         return Collections.unmodifiableList(results);
     }
 }

@@ -3,7 +3,7 @@ package common;
 import java.io.Serializable;
 
 /**
- * Información de jugador para serializar al servidor.
+ * Información de jugador para serializar del servidor.
  */
 public class PlayerInfo implements Player, Serializable {
     private static final long serialVersionUID = 1L;
