@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!ELEMENT historial (mesa*)>
+	<!ELEMENT mesa (ronda*)>
+		<!ATTLIST mesa
+			id	  CDATA    #REQUIRED
+			tiempo    CDATA    #REQUIRED
+		>
+		<!ELEMENT ronda (movimiento*)>
+			<!ELEMENT movimiento (#PCDATA)>
+				<!ATTLIST movimiento
+					relacion    (3:2|1:1|0:1|-1:1)    #REQUIRED
+				>
