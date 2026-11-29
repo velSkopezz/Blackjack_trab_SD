@@ -5,7 +5,7 @@ import java.io.Serializable;
 /**
  * Mensajes del servidor al cliente.
  */
-public final class Message implements Serializable {
+public class Message implements Serializable {
     private static final long serialVersionUID = 1L;
 
     /**

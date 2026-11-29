@@ -5,7 +5,7 @@ import java.io.Serializable;
 /**
  * Información de la mesa. Presentable al jugador para cuando busque mesa.
  */
-public final class TableInfo implements Serializable {
+public class TableInfo implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private final int id;
