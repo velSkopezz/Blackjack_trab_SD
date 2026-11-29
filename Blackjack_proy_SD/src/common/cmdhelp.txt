@@ -1,0 +1,7 @@
+LIST;1;Refrescar la lista de mesas
+JOIN;2;Unirse a una mesa: JOIN <id>
+BET;3;Apostar en la ronda: BET <cantidad>
+HIT;4;Pedir carta
+STAND;5;Plantarse
+SEND;6;Enviar dinero a otro jugador: SEND <jugador> <cantidad>
+LEAVE;7;Salir de la mesa y volver a la lista
