@@ -1,4 +1,4 @@
-package server;
+package server.services;
  
 import java.io.IOException;
 import java.net.ServerSocket;
@@ -7,6 +7,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
  
 import common.Constants;
+import server.domain.Table;
 
 public class Server {
     public static void main(String[] args) throws IOException {

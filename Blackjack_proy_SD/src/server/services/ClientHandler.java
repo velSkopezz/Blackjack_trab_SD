@@ -1,4 +1,4 @@
-package server;
+package server.services;
 
 import java.io.DataInputStream;
 import java.io.IOException;
@@ -8,6 +8,8 @@ import java.util.ArrayList;
 import common.Command;
 import common.Message;
 import common.TableInfo;
+import server.domain.ServerPlayer;
+import server.domain.Table;
 
 /**
  * Servicio directo para clientes: recepción de comandos.
