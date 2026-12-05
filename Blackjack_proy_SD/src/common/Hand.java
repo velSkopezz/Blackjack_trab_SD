@@ -20,14 +20,27 @@ public class Hand implements Serializable {
         this.cards.addAll(other.getCards());
     }
 
+    /**
+     * Añade la carta a la mano.
+     * 
+     * @param card	a añadir a la mano
+     */
     public void add(Card card) {
         cards.add(card);
     }
 
+    /**
+     * Elimina todas las cartas de la mano.
+     */
     public void clear() {
         cards.clear();
     }
 
+    /**
+     * Proporciona una List de las cartas de la mano.
+     * 
+     * @return List con las cartas de la mano
+     */
     public List<Card> getCards() {
         return this.cards;
     }
@@ -54,10 +67,20 @@ public class Hand implements Serializable {
         return total;
     }
 
+    /**
+     * Indica si la mano tiene blackjack.
+     * 
+     * @return {@code true} si la mano tiene Blackjack, {@code false} de lo contrario
+     */
     public boolean isBlackjack() {
         return cards.size() == 2 && getValue() == 21;
     }
 
+    /**
+     * Indica si la mano se ha pasado. De 21 en el caso del Blackjack.
+     * 
+     * @return {@code true} si la mano se ha pasado de 21, {@code false} de lo contrario
+     */
     public boolean isBust() {
         return getValue() > 21;
     }

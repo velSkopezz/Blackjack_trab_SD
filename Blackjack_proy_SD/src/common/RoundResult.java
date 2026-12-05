@@ -2,10 +2,7 @@ package common;
 
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
-
-import common.Result;
 
 public class RoundResult implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -50,6 +47,6 @@ public class RoundResult implements Serializable {
     }
 
     public List<Result> getResults() {
-        return Collections.unmodifiableList(results);
+        return new ArrayList<Result>(results);
     }
 }

@@ -1,6 +1,6 @@
 package common;
 
-/**
+/*
  * Catálogo disponible en cmdhelp.txt.
  */
 public enum Command {
@@ -16,6 +16,12 @@ public enum Command {
         return code;
     }
 
+    /**
+     * Proporciona el tipo de comando asociado al código.
+     * 
+     * @param code		comando
+     * @return Command del código 
+     */
     public static Command fromCode(int code) {
         for (Command c : values()) {
             if (c.code == code) {

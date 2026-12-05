@@ -63,6 +63,9 @@ public class ClientHandler implements Runnable {
      */
     private void handle(Command command, DataInputStream in, ServerPlayer player) throws IOException {
     	final String notInTable = "No estás en una mesa."; 
+    	final String alreadyInTable = "Ya estás en una mesa.";
+    	final String noTable = "La mesa ya no existe.";
+    	final String fullTable = "La mesa está llena.";
         Table table = player.getTable();
         int amount;
         int tableId;
@@ -74,11 +77,11 @@ public class ClientHandler implements Runnable {
             case JOIN:
             	tableId = in.readInt();
                 if (table != null) {
-                    error(player, "Ya estás en una mesa.");
+                    error(player, alreadyInTable);
                 } else if (tableId < 1 || tableId > tables.length) {
-                    error(player, "La mesa ya no existe.");
+                    error(player, noTable);
                 } else if (!tables[tableId - 1].join(player)) {
-                    error(player, "La mesa está llena.");
+                    error(player, fullTable);
                 }
                 break;
             case BET:

@@ -2,6 +2,8 @@ package common;
 
 import java.io.Serializable;
 
+// Hago esto teniendo en cuenta que la serialización es poco segura
+
 /**
  * Mensajes del servidor al cliente.
  */
@@ -38,9 +40,15 @@ public class Message implements Serializable {
     private final Event event;
     private final Serializable payload;
 
+    /**
+     * Encapsula en un mensaje el tipo de evento y su contenido.
+     * 
+     * @param event		desencadenante
+     * @param payload	carga útil del mensaje
+     */
     public Message(Event event, Serializable payload) {
         this.event = event;
-        this.payload = payload;	// String implementa Serializable
+        this.payload = payload;	// String implementa Serializable, también se puede enviar texto
     }
 
     public Message(Event event) {

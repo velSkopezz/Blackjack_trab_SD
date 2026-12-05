@@ -6,7 +6,7 @@ package common;
 public interface Player {
     enum State {	// revisar si declarar un enum en interface
         WAITING,
-        BETTING,   // puede apostar
+        BETTING,   // implica que puede apostar
         PLAYING,
         STANDING,
         BUST,
