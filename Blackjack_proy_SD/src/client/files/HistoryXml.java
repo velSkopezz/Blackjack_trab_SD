@@ -51,7 +51,7 @@ public class HistoryXml {
 
             Document doc;
             Element root;
-            if (xmlFile.isFile()) {
+            if (xmlFile.exists()) {
                 doc = builder.parse(xmlFile);
                 root = doc.getDocumentElement();
             } else {
