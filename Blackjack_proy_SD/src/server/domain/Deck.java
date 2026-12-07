@@ -6,7 +6,9 @@ import java.util.List;
 
 import common.Card;
 
-/** Una baraja de 52 cartas barajada. Si se acaba en mitad de una ronda, se baraja otra. */
+/**
+ * Una baraja de 52 cartas barajada. Si se acaba en mitad de una ronda se baraja otra.
+ */
 public class Deck {
     private final List<Card> cards = new ArrayList<>();
 

@@ -27,14 +27,9 @@ import common.RoundResult.Outcome;
  * Clase de dominio que se comunica con el XML de los registros del jugador.
  */
 public class HistoryXml {
-    private static final String DTD_PATH = "client/files/historial.dtd";
-    private static final String XML_PATH = "client/files/historial.xml";
+    private static final String XML_PATH = "data/playerdata/historial.xml";
 
-    private final File xmlFile;
-
-    public HistoryXml() {
-        this.xmlFile = new File(XML_PATH);
-    }
+    public HistoryXml() { }
 
     /**
      * Añade una ronda al historial.
@@ -51,14 +46,9 @@ public class HistoryXml {
 
             Document doc;
             Element root;
-            if (xmlFile.exists()) {
-                doc = builder.parse(xmlFile);
-                root = doc.getDocumentElement();
-            } else {
-                doc = builder.newDocument();
-                root = doc.createElement("historial");
-                doc.appendChild(root);
-            }
+            
+            doc = builder.parse(new File(XML_PATH));
+            root = doc.getDocumentElement();
 
             Element table = findTable(root, tableId, time);
             if (table == null) {
@@ -107,25 +97,4 @@ public class HistoryXml {
         }
         return null;
     }
-
-//    // método completamente hecho por IA
-//    /**
-//     * Restaura el DTD en la ubicación adecuada desde el XML si ha sido movido.
-//     * 
-//     * @throws IOException
-//     */
-//    private void copyDtd() throws IOException {
-//        File dtd = new File(DTD_PATH);
-//        if (dtd.exists()) {
-//            return;
-//        }
-//        try (InputStream is = HistoryXml.class.getResourceAsStream(DTD_PATH);
-//                OutputStream os = new FileOutputStream(dtd)) {
-//            byte[] buffer = new byte[1024];
-//            int read;
-//            while ((read = is.read(buffer)) != -1) {
-//                os.write(buffer, 0, read);
-//            }
-//        }
-//    }
 }

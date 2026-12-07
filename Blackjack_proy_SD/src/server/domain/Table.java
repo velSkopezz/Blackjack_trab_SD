@@ -1,6 +1,7 @@
 package server.domain;
  
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Vector;
 import java.util.concurrent.Callable;
@@ -9,7 +10,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
- 
+
 import common.Card;
 import common.Command;
 import common.Constants;
@@ -27,7 +28,7 @@ public class Table implements Runnable {
     private final Vector<ServerPlayer> players = new Vector<>();
  
     private static final String DEALER_NAME = "Crupier";
-    private static final long POLL_MS = 500;
+    private static final long POLL_MS = 500; // revisa 2 veces por segundo
  
     private final ExecutorService pool = Executors.newCachedThreadPool();
  
@@ -137,6 +138,7 @@ public class Table implements Runnable {
                 }
             }
         }
+
  
         if (done) {
             from.send(new Message(Message.Event.INFO, "Has enviado " + amount + " a " + to.getName() + "."));
@@ -219,17 +221,16 @@ public class Table implements Runnable {
         round = collectBets(seatedPlayers());
         if (round.isEmpty()) {
             broadcast(new Message(Message.Event.INFO, "Nadie ha apostado. Nueva ronda."));
-            return;
+        } else {		
+		    deal();
+		    if (!dealerHand.isBlackjack()) {
+		        for (ServerPlayer p : round) {
+		            playTurn(p);
+		        }
+		        playDealer();
+		    }
+		    settle();
         }
-
-        deal();
-        if (!dealerHand.isBlackjack()) {
-            for (ServerPlayer p : round) {
-                playTurn(p);
-            }
-            playDealer();
-        }
-        settle();
 
         Thread.sleep(3000);
     }
@@ -257,14 +258,16 @@ public class Table implements Runnable {
     private List<ServerPlayer> collectBets(List<ServerPlayer> seated) throws InterruptedException {
         long deadline = System.currentTimeMillis() + Constants.BET_TIMEOUT_SECONDS * 1000L;
 
-        List<ServerPlayer> bettors = new ArrayList<>();
-        List<Future<Integer>> futures = new ArrayList<>();
+        List<ServerPlayer> bettors = new LinkedList<>();
+        List<Future<Integer>> futures = new LinkedList<>();
+        List<ServerPlayer> waiters = new LinkedList<>();
         for (ServerPlayer p : seated) {
             p.getHand().clear();
             p.setBet(0);
-            if (p.getBalance() < 1) {
+            if (p.getBalance() < 1 && !waiters.contains(p)) {
                 p.setState(Player.State.WAITING);
                 p.send(new Message(Message.Event.INFO, "No tienes saldo que apostar."));
+                waiters.add(p);
                 continue;
             }
             p.getBets().clear(); // se descartan apuestas antiguas
@@ -480,7 +483,9 @@ public class Table implements Runnable {
         return new PlayerInfo(DEALER_NAME, 0, 0, shown, Player.State.PLAYING);
     }
 
-    // para no escribir tantas veces la excepción
+    // Para no escribir tantas veces la excepción
+    // Este método está hecho con IA. no creo que sea mucho problema puesto que
+    // solo sirve para ahorrarme unas líneas de código.
     private <T> T getResult(Future<T> future) throws InterruptedException {
         try {
             return future.get();

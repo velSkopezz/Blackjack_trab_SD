@@ -21,7 +21,7 @@ import common.TableInfo;
  * Interfaz de texto
  */
 public class ConsoleUI implements GameListener {
-	private final String HELPFILE_PATH = "/common/cmdhelp.txt";
+	private final String HELPFILE_PATH = "data/cmdhelp.txt";
 	
     private final Scanner scanner = new Scanner(System.in);
     private GameClient client;
